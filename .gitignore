@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+output/
+build/
+dist/
+壁纸/*
+!壁纸/把壁纸放在这里.txt
+.DS_Store
+Thumbs.db

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="api-token" content="__API_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/assets/rem-avatar.png" type="image/png">
+  <title>蕾姆壁纸馆 · 收好每一份心动</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="workspace">
+      <header class="page-header">
+        <a class="brand" href="#" data-action="home" aria-label="全部壁纸"><img class="brand-avatar" src="/assets/rem-avatar.png" alt="蕾姆头像"><span><strong>蕾姆壁纸馆</strong><small>收好心动，换个好心情。</small></span></a>
+        <nav id="quick-nav" class="quick-nav" aria-label="图库分类"></nav>
+        <div class="header-actions"><label class="desktop-mode-label"><span>桌面模式</span><select id="desktop-mode-default" aria-label="默认桌面显示方式"><option value="fill">填充</option><option value="fit">适应</option><option value="stretch">拉伸</option><option value="center">居中</option><option value="tile">平铺</option></select></label><button class="button primary" data-action="folders"><span data-icon="folder-plus"></span>壁纸文件夹</button></div>
+      </header>
+      <section class="library-tools" aria-label="搜索和筛选">
+        <div class="search-row"><label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索名称、标签、备注…" autocomplete="off" aria-label="搜索壁纸"><kbd>/</kbd></label><button class="button soft" id="filter-toggle" data-action="filters" aria-expanded="false"><span data-icon="sliders"></span>筛选<span id="filter-count" class="filter-count hidden"></span></button><label class="sort-label"><span class="sr-only">排序方式</span><select id="sort"><option value="new">最近添加</option><option value="name">名称 A → Z</option><option value="modified">最近修改</option><option value="pixels">分辨率优先</option><option value="size">文件大小</option></select></label><button class="icon-button refresh-button" data-action="scan" title="立即刷新壁纸" aria-label="立即刷新壁纸" data-icon="refresh"></button></div>
+        <div id="filter-panel" class="filter-panel hidden"><label>图片方向<select id="orientation"><option value="all">全部方向</option><option value="landscape">横屏</option><option value="portrait">竖屏</option><option value="square">方形</option></select></label><label>实际尺寸<select id="resolution"><option value="all">全部尺寸</option><option value="4k">至少 3840 × 2160（可旋转）</option><option value="2k">至少 2560 × 1440（可旋转）</option><option value="1080">至少 1920 × 1080（可旋转）</option></select></label><label>屏幕比例<select id="ratio"><option value="all">全部比例</option><option value="screen">匹配我的屏幕</option><option value="16:9">16 : 9</option><option value="16:10">16 : 10</option><option value="21:9">21 : 9</option><option value="9:16">9 : 16</option></select></label><label>来源文件夹<select id="folder-filter"><option value="all">全部文件夹</option></select></label><button class="text-button" data-action="reset-filters">重置筛选</button></div>
+      </section>
+      <div class="collection-bar"><div class="collection-meta"><span class="collection-dot"></span><strong id="collection-label">我的珍藏</strong><span id="result-count">正在打开壁纸馆…</span><button id="clear-filter" class="text-button hidden" data-action="reset-filters">清除筛选</button></div><div class="view-tools"><label class="group-toggle" title="同组版本在图库中显示一张"><input id="collapse-groups" type="checkbox" checked>合并版本</label><button id="batch-toggle" class="text-button" data-action="batch"><span data-icon="check-square"></span>多选</button><span class="tool-separator"></span><span data-icon="grid" class="small-grid"></span><label class="size-control"><span class="sr-only">缩略图大小</span><input id="thumb-size" type="range" min="200" max="370" step="10" value="260" title="缩略图大小"></label></div></div>
+      <div id="connection-error" class="error-banner hidden" role="alert"></div>
+      <section id="gallery-scroll" class="gallery-scroll" aria-label="壁纸列表"><div id="gallery" class="gallery-grid"></div></section>
+      <footer class="statusbar"><div><span id="scan-dot" class="status-dot"></span><span id="scan-status">正在连接本地图库</span></div><span id="screen-info">双击图片进入沉浸预览 · 空格预览</span></footer>
+    </main>
+    <aside id="detail" class="detail-panel hidden" aria-label="壁纸详情"></aside>
+  </div>
+  <div id="batch-bar" class="batch-bar hidden" role="region" aria-label="批量操作"></div>
+  <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
+  <dialog id="viewer" class="viewer"><div id="viewer-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
